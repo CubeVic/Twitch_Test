@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 URL = 'http://twitch.tv'
 search_button = "//div/a/button"
 search_field = '//div/input'

@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 import time
 from selenium import webdriver
 from selenium.common import ElementNotInteractableException, ElementClickInterceptedException, NoSuchElementException
@@ -45,7 +46,7 @@ class Twitch:
 	def go_landing_page(self):
 		"""Go to the URL"""
 		self.drive.get(url=page_object.URL)
-	
+
 	def click_on(self, element, locator: str=By.XPATH):
 		element = self.drive.find_element(locator, element)
 		element.click()
