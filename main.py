@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 from twitch_test import TestDrive
 
 # mobile_emulation = {

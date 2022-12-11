@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 import time
 
 
@@ -15,4 +16,3 @@ def clean_user_name(string_to_clean):
 		elif c.isascii() and c.isalnum():
 			name.append(c)
 	return "".join(name)
-
