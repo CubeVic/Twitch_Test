@@ -51,11 +51,6 @@ class Twitch:
 		element = self.drive.find_element(locator, element)
 		element.click()
 
-	def click_search_button(self):
-		"""Click in the search button"""
-		search_button = self.drive.find_element(By.XPATH, page_object.search_button)
-		search_button.click()
-
 	def search_for(self, keyword):
 		"""Search for specific keyword (channel)"""
 		search_field = self.drive.find_element(By.XPATH, page_object.search_field)
@@ -122,22 +117,12 @@ class Twitch:
 		self.wait_for(item=video_tag, for_seconds=30)
 		try:
 			x = self.drive.find_element(By.XPATH, page_object.close_try_lightweight_twitch_modal)
-			x.click()
-
 		except AttributeError:
 			print("the modal is not present")
 		except NoSuchElementException:
 			print("the modal is not present")
-
-	def click_start_watching(self):
-		"""Click Warning button"""
-		try:
-			start = self.drive.find_element(By.XPATH, page_object.start_streaming_button)
-			start.click()
-		except AttributeError:
-			print("some attributes are incorrect ")
-		except ElementNotInteractableException:
-			print('the "start streaming" button is not present')
+		
+		x.click()
 
 	def wait_number_second(self, seconds=5):
 		time.sleep(seconds)
