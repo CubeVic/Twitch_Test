@@ -121,7 +121,7 @@ class Twitch:
 			print("the modal is not present")
 		except NoSuchElementException:
 			print("the modal is not present")
-		
+
 		x.click()
 
 	def wait_number_second(self, seconds=5):
