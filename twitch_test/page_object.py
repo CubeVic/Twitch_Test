@@ -1,6 +1,5 @@
-# -*- coding: utf-8 -*-
 URL = 'http://twitch.tv'
-search_button = "//div/a/button"
+search_button = '//div/a/button'
 search_field = '//div/input'
 channels_tab = "//div/p[text()='Channels']"
 
@@ -12,4 +11,4 @@ close_try_lightweight_twitch_modal = "//button[@aria-label='Close']"
 
 start_streaming_button = '//button/div/div[@data-a-target="tw-core-button-label-text"]'
 
-full_page = "//main"
+full_page = '//main'
