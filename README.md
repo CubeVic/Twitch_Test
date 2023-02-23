@@ -2,8 +2,7 @@
 
 ## CI status: [![pre-commit.ci status](https://results.pre-commit.ci/badge/github/CubeVic/Twitch_Test/main.svg)](https://results.pre-commit.ci/latest/github/CubeVic/Twitch_Test/main)
 
-## Made with:
-![Python](https://img.shields.io/badge/Python-code-blueviolet?style=for-the-badge&logo=python&logoColor=white&color=9900FF) ![selenium](https://img.shields.io/badge/selenium-framework-blueviolet?style=for-the-badge&logo=selenium&logoColor=white&color=9900FF)
+## Made with: ![Python](https://img.shields.io/badge/Python-code-blueviolet?style=for-the-badge&logo=python&logoColor=white&color=9900FF) ![selenium](https://img.shields.io/badge/selenium-framework-blueviolet?style=for-the-badge&logo=selenium&logoColor=white&color=9900FF)
 
 ## Description
 > By default, it uses the mobile emulator of a iPhone XR
