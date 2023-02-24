@@ -1,8 +1,5 @@
-<<<<<<< HEAD
 from typing import Optional
 
-=======
->>>>>>> origin/main
 from selenium import webdriver
 from selenium.common import ElementClickInterceptedException
 from selenium.webdriver.chrome.options import Options
@@ -20,11 +17,7 @@ from twitch_test import utils
 class Twitch:
     """This class represent the test"""
 
-<<<<<<< HEAD
     def __init__(self, mobile_emulator: Optional[dict]):
-=======
-    def __init__(self, mobile_emulator):
->>>>>>> origin/main
         """
         :arg
             mobile_emulator: Emulator
@@ -40,17 +33,10 @@ class Twitch:
         # self._drive = drive
         self.drive.implicitly_wait(30)
 
-<<<<<<< HEAD
     def wait_for(self, element: str, for_seconds: int = 30) -> None:
         """ Waiting for specific amount of time
         :arg
             element (str): item to wait for
-=======
-    def wait_for(self, item, for_seconds=30):
-        """ Waiting for specific amount of time
-        :arg
-            item (str): item to wait for
->>>>>>> origin/main
             for_seconds (int): time to wait for
         """
         WebDriverWait(self.drive, for_seconds).until(
@@ -79,11 +65,7 @@ class Twitch:
         )
         switch_to_channels.click()
 
-<<<<<<< HEAD
     def scroll_down(self, element: str) -> None:
-=======
-    def scroll_down(self):
->>>>>>> origin/main
         videos = self.drive.find_elements(
             By.XPATH, element,
         )
@@ -148,11 +130,7 @@ class Twitch:
         """Close modal suggesting lightweight"""
         # TODO: add a decorator to wrap this in a try/catch
         video_tag = self.drive.find_element(By.XPATH, '//video')
-<<<<<<< HEAD
         self.wait_for(element=video_tag, for_seconds=30)
-=======
-        self.wait_for(item=video_tag, for_seconds=30)
->>>>>>> origin/main
         if x := self.drive.find_element(
                 By.XPATH, page_object.close_try_lightweight_twitch_modal,
         ):
