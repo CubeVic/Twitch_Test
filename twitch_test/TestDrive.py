@@ -1,9 +1,5 @@
-import time
-
 from selenium import webdriver
 from selenium.common import ElementClickInterceptedException
-from selenium.common import ElementNotInteractableException
-from selenium.common import NoSuchElementException
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.common.by import By
@@ -20,9 +16,10 @@ class Twitch:
     """This class represent the test"""
 
     def __init__(self, mobile_emulator):
-        """Constructor for the class
+        """
         :arg
-                mobile_emulator: Emulator"""
+            mobile_emulator: Emulator
+        """
         self.service = Service(ChromeDriverManager().install())
         options = Options()
 
@@ -30,20 +27,16 @@ class Twitch:
         options.add_experimental_option(
             name='mobileEmulation', value=self.mobile_emulator,
         )
-        drive = webdriver.Chrome(service=self.service, options=options)
-        self._drive = drive
+        self.drive = webdriver.Chrome(service=self.service, options=options)
+        # self._drive = drive
         self.drive.implicitly_wait(30)
 
-    @property
-    def drive(self):
-        return self._drive
-
-    @drive.setter
-    def drive(self, value):
-        self._drive = value
-
     def wait_for(self, item, for_seconds=30):
-        """Waiting for specific amount of time"""
+        """ Waiting for specific amount of time
+        :arg
+            item (str): item to wait for
+            for_seconds (int): time to wait for
+        """
         WebDriverWait(self.drive, for_seconds).until(
             EC.visibility_of(item),
         )
@@ -71,7 +64,6 @@ class Twitch:
         switch_to_channels.click()
 
     def scroll_down(self):
-        """Scroll down"""
         videos = self.drive.find_elements(
             By.XPATH, page_object.anchor_video_list,
         )
@@ -86,8 +78,9 @@ class Twitch:
             WebDriverWait(self.drive, 30).until(
                 EC.visibility_of(element[1]),
             )
-        except:
-            print('error')
+        except IndexError as e:
+            print(e)
+
         creators_elements = self.drive.find_elements(By.TAG_NAME, 'h4')
         creators_list = {i.text: i for i in creators_elements}
         if channel in creators_list.keys():
@@ -128,21 +121,13 @@ class Twitch:
 
     def close_modal(self):
         """Close modal suggesting lightweight"""
+        # TODO: add a decorator to wrap this in a try/catch
         video_tag = self.drive.find_element(By.XPATH, '//video')
         self.wait_for(item=video_tag, for_seconds=30)
-        try:
-            x = self.drive.find_element(
+        if x := self.drive.find_element(
                 By.XPATH, page_object.close_try_lightweight_twitch_modal,
-            )
-        except AttributeError:
-            print('the modal is not present')
-        except NoSuchElementException:
-            print('the modal is not present')
-
-        x.click()
-
-    def wait_number_second(self, seconds=5):
-        time.sleep(seconds)
+        ):
+            x.click()
 
     def take_snapshot(self):
         """Take a snapshot"""
