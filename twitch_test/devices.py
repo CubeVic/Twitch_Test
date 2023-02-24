@@ -32,12 +32,13 @@ class MobileEmulator(Enum):
 
 class customMobileEmulator():
 
-    def __init__(self,
-                 user_agent: str,
-                 width: int = 375,
-                 height: int = 812,
-                 pixel_ratio: float = 3.0,
-                 ) -> None:
+    def __init__(
+        self,
+        user_agent: str,
+        width: int = 375,
+        height: int = 812,
+        pixel_ratio: float = 3.0,
+    ) -> None:
         self.width = width
         self.height = height
         self.pixel_ratio = pixel_ratio
@@ -45,9 +46,10 @@ class customMobileEmulator():
 
     def get_device(self) -> dict:
         return {
-            "deviceMetrics": {
-                "width": self.width,
-                "height": self.height,
-                "pixelRatio": self.pixel_ratio
+            'deviceMetrics': {
+                'width': self.width,
+                'height': self.height,
+                'pixelRatio': self.pixel_ratio,
             },
-            "userAgent": self.user_Agent}
+            'userAgent': self.user_Agent,
+        }
