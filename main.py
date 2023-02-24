@@ -1,13 +1,16 @@
 from twitch_test import page_object
 from twitch_test import TestDrive
-from twitch_test.devices import MobileEmulator, customMobileEmulator
+from twitch_test.devices import customMobileEmulator
+from twitch_test.devices import MobileEmulator
 
 # browser = TestDrive.Twitch(mobile_emulator=mobile_emulation)
-user_agent = "Mozilla/5.0 (Linux; Android 4.2.1; en-us; Nexus 5 Build/JOP40D) AppleWebKit/535.19 (KHTML, like Gecko) Chrome/18.0.1025.166 Mobile Safari/535.19"
-b = customMobileEmulator(user_agent=user_agent,
-                         width=375,
-                         height=812,
-                         pixel_ratio=3.0)
+user_agent = 'Mozilla/5.0 (Linux; Android 4.2.1; en-us; Nexus 5 Build/JOP40D) AppleWebKit/535.19 (KHTML, like Gecko) Chrome/18.0.1025.166 Mobile Safari/535.19'
+b = customMobileEmulator(
+    user_agent=user_agent,
+    width=375,
+    height=812,
+    pixel_ratio=3.0,
+)
 
 # browser = TestDrive.Twitch(mobile_emulator=MobileEmulator.IPHONE_XR)
 browser = TestDrive.Twitch(mobile_emulator=b.get_device())
