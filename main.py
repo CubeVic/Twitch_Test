@@ -19,11 +19,12 @@ browser.click_on(element=page_object.search_button)
 browser.search_for(
     element=page_object.search_field,
     keyword='Monster Hunter World',
+    strategy='xpath'
 )
 browser.switch_to_tab(tab=page_object.channels_tab)
 browser.scroll_down_search(element=page_object.anchor_video_list, times=3)
 browser.close_modal()
 browser.click_on(element=page_object.start_streaming_button)
 browser.wait_number_second()
-browser.take_snapshot()
+browser.take_snapshot(element=page_object.full_page)
 browser.quit()

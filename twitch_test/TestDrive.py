@@ -12,25 +12,27 @@ from webdriver_manager.chrome import ChromeDriverManager
 
 from twitch_test import page_object
 from twitch_test import utils
+from twitch_test.devices import MobileEmulator
 
 
 class Twitch:
     """This class represent the test"""
-
-    def __init__(self, mobile_emulator: Optional[dict]):
+    def __init__(self, mobile_emulator: Optional[MobileEmulator] = None):
         """
         :arg
             mobile_emulator: Emulator
         """
         self.service = Service(ChromeDriverManager().install())
-        options = Options()
 
-        self.mobile_emulator = mobile_emulator
-        options.add_experimental_option(
-            name='mobileEmulation', value=self.mobile_emulator,
-        )
-        self.drive = webdriver.Chrome(service=self.service, options=options)
-        # self._drive = drive
+        if mobile_emulator:
+            options = Options()
+            options.add_experimental_option(name='mobileEmulation',
+                                            value=mobile_emulator,)
+            self.drive = webdriver.Chrome(service=self.service,
+                                          options=options)
+        else:
+            self.drive = webdriver.Chrome(service=self.service,)
+
         self.drive.implicitly_wait(30)
 
     def wait_for(self, element: str, for_seconds: int = 30) -> None:
@@ -51,10 +53,11 @@ class Twitch:
         element = self.drive.find_element(locator, element)
         element.click()
 
-    def search_for(self, element: str, keyword: str) -> None:
+    def search_for(self, element: str, keyword: str,
+                   strategy: Optional[str] = None) -> None:
         """Search for specific keyword (channel)"""
         search_field = self.drive.find_element(
-            By.XPATH, element,
+            By.strategy.upper(), element,
         )
         search_field.send_keys(keyword + Keys.RETURN)
 
@@ -74,7 +77,7 @@ class Twitch:
     def search(self, channel: str) -> None:
         """Search for specific channel"""
         element = self.drive.find_elements(
-            By.XPATH, page_object.anchor_video_list,
+            By.XPATH, element,
         )
         try:
             WebDriverWait(self.drive, 30).until(
@@ -136,7 +139,7 @@ class Twitch:
         ):
             x.click()
 
-    def take_snapshot(self, element: str = page_object.full_page) -> None:
+    def take_snapshot(self, element: str) -> None:
         """Take a snapshot"""
         body = self.drive.find_element(By.XPATH, element)
         current_time = utils.get_current_date()
