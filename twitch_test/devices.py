@@ -26,7 +26,6 @@ class MobileEmulator(Enum):
     SURFACE_DUO = dict({'deviceName': 'Surface Duo'})
 
 
-
 class customMobileEmulator():
 
     def __init__(

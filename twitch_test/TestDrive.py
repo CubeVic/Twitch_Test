@@ -12,7 +12,8 @@ from webdriver_manager.chrome import ChromeDriverManager
 
 from twitch_test import page_object
 from twitch_test import utils
-from twitch_test.devices import MobileEmulator, customMobileEmulator
+from twitch_test.devices import customMobileEmulator
+from twitch_test.devices import MobileEmulator
 
 
 class Twitch:
@@ -29,9 +30,11 @@ class Twitch:
         'css_selector': By.CSS_SELECTOR,
     }
 
-    def __init__(self,
-                 emulator_type:
-                 Optional[MobileEmulator | customMobileEmulator] = None):
+    def __init__(
+        self,
+        emulator_type:
+        Optional[MobileEmulator | customMobileEmulator] = None,
+    ):
         """
         :arg
             mobile_emulator: Emulator
@@ -43,7 +46,7 @@ class Twitch:
             options = Options()
             options.add_experimental_option(
                 name='mobileEmulation',
-                value=emulator_type
+                value=emulator_type,
             )
             self.drive = webdriver.Chrome(
                 service=self.service,
