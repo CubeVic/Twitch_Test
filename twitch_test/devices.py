@@ -2,32 +2,29 @@ from enum import Enum
 
 
 class MobileEmulator(Enum):
-    IPHONE_6_7_8 = {'devicename', 'iPhone 6/7/8'}
-    IPHONE_6_7_8_PLUS = {'devicename', 'iPhone 6/7/8 plus'}
-    IPHONE_X = {'devicename', 'iPhone X'}
-    IPHONE_SE = {'devicename', 'iPhone SE'}
-    IPHONE_XR = {'devicename', 'iPhone XR'}
-    IPHONE_12_PRO = {'devicename', 'iPhone 12 Pro'}
+    IPHONE_6_7_8 = dict({'deviceName': 'iPhone 6/7/8'})
+    IPHONE_6_7_8_PLUS = dict({'deviceName': 'iPhone 6/7/8 plus'})
+    IPHONE_X = dict({'deviceName': 'iPhone X'})
+    IPHONE_SE = dict({'deviceName': 'iPhone SE'})
+    IPHONE_XR = dict({'deviceName': 'iPhone XR'})
+    IPHONE_12_PRO = dict({'deviceName': 'iPhone 12 Pro'})
 
-    IPAD = {'devicename', 'iPad'}
-    IPAD_PRO = {'devicename', 'iPad Pro'}
-    IPAD_AIR = {'devicename', 'iPad Air'}
-    IPAD_MINI = {'devicename', 'iPad Mini'}
+    IPAD = dict({'deviceName': 'iPad'})
+    IPAD_PRO = dict({'deviceName': 'iPad Pro'})
+    IPAD_AIR = dict({'deviceName': 'iPad Air'})
+    IPAD_MINI = dict({'deviceName': 'iPad Mini'})
 
-    PIXEL_5 = {'devicename', 'Pixel 5'}
-    NEST_HUB = {'devicename', 'Nest Hub'}
-    NEST_HUB_MAX = {'devicename', 'Nest Hub Max'}
+    PIXEL_5 = dict({'deviceName': 'Pixel 5'})
+    NEST_HUB = dict({'deviceName': 'Nest Hub'})
+    NEST_HUB_MAX = dict({'deviceName': 'Nest Hub Max'})
 
-    SAMSUNG_GALAXY_S8 = {'devicename', 'Samsung Galaxy S8+'}
-    SAMSUNG_GALAXY_S20_ULTRA = {'devicename', 'Samsung Galaxy S20 Ultra'}
-    SAMSUNG_GALAXY_A51 = {'devicename', 'Samsung Galaxy A51/71'}
-    GALAXY_FOLD = {'devicename', 'Galaxy Fold'}
-    SURFACE_PRO_7 = {'devicename', 'Surface Pro 7'}
-    SURFACE_DUO = {'devicename', 'Surface Duo'}
+    SAMSUNG_GALAXY_S8 = dict({'deviceName': 'Samsung Galaxy S8+'})
+    SAMSUNG_GALAXY_S20_ULTRA = dict({'deviceName': 'Samsung Galaxy S20 Ultra'})
+    SAMSUNG_GALAXY_A51 = dict({'deviceName': 'Samsung Galaxy A51/71'})
+    GALAXY_FOLD = dict({'deviceName': 'Galaxy Fold'})
+    SURFACE_PRO_7 = dict({'deviceName': 'Surface Pro 7'})
+    SURFACE_DUO = dict({'deviceName': 'Surface Duo'})
 
-# mobile_emulation = {
-#     "deviceMetrics": { "width": 375, "height": 812, "pixelRatio": 3.0 },
-#     "userAgent": "Mozilla/5.0 (Linux; Android 4.2.1; en-us; Nexus 5 Build/JOP40D) AppleWebKit/535.19 (KHTML, like Gecko) Chrome/18.0.1025.166 Mobile Safari/535.19"}
 
 
 class customMobileEmulator():
