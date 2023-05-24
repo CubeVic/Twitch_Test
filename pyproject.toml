@@ -9,7 +9,7 @@ packages = [{include = "twitch_home_test"}]
 [tool.poetry.dependencies]
 python = "^3.10.0"
 selenium = "^4.8.3"
-webdriver-manager = "^3.8.5"
+webdriver-manager = "^3.8.6"
 
 
 [build-system]
