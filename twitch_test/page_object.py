@@ -1,5 +1,5 @@
 URL = 'http://twitch.tv'
-search_button = '//div/a/button'
+search_button = '//a[@href="/search"]'
 search_field = '//div/input'
 channels_tab = "//div/p[text()='Channels']"
 

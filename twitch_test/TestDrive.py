@@ -12,25 +12,49 @@ from webdriver_manager.chrome import ChromeDriverManager
 
 from twitch_test import page_object
 from twitch_test import utils
+from twitch_test.devices import customMobileEmulator
+from twitch_test.devices import MobileEmulator
 
 
 class Twitch:
     """This class represent the test"""
 
-    def __init__(self, mobile_emulator: Optional[dict]):
+    strategies = {
+        'id': By.ID,
+        'xpath': By.XPATH,
+        'link_text': By.LINK_TEXT,
+        'partial_link': By.PARTIAL_LINK_TEXT,
+        'name':  By.NAME,
+        'tag_name': By.TAG_NAME,
+        'class_name': By.CLASS_NAME,
+        'css_selector': By.CSS_SELECTOR,
+    }
+
+    def __init__(
+        self,
+        emulator_type:
+        Optional[MobileEmulator | customMobileEmulator] = None,
+    ):
         """
         :arg
             mobile_emulator: Emulator
         """
         self.service = Service(ChromeDriverManager().install())
-        options = Options()
 
-        self.mobile_emulator = mobile_emulator
-        options.add_experimental_option(
-            name='mobileEmulation', value=self.mobile_emulator,
-        )
-        self.drive = webdriver.Chrome(service=self.service, options=options)
-        # self._drive = drive
+        if emulator_type:
+            print(emulator_type)
+            options = Options()
+            options.add_experimental_option(
+                name='mobileEmulation',
+                value=emulator_type,
+            )
+            self.drive = webdriver.Chrome(
+                service=self.service,
+                options=options,
+            )
+        else:
+            self.drive = webdriver.Chrome(service=self.service)
+
         self.drive.implicitly_wait(30)
 
     def wait_for(self, element: str, for_seconds: int = 30) -> None:
@@ -47,34 +71,43 @@ class Twitch:
         """Go to the URL"""
         self.drive.get(url=url)
 
-    def click_on(self, element: str, locator: str = By.XPATH) -> None:
-        element = self.drive.find_element(locator, element)
+    def click_on(self, element: str, locator: str = 'xpath') -> None:
+        element = self.drive.find_element(
+            self.strategies.get(locator),
+            element,
+        )
         element.click()
 
-    def search_for(self, element: str, keyword: str) -> None:
+    def use_serach_bar_to_search_for(
+        self, element: str, keyword: str,
+        locator: str = 'xpath',
+    ) -> None:
         """Search for specific keyword (channel)"""
         search_field = self.drive.find_element(
-            By.XPATH, element,
+            self.strategies.get(locator), element,
         )
         search_field.send_keys(keyword + Keys.RETURN)
 
-    def switch_to_tab(self, tab: str) -> None:
+    def switch_to_tab(self, tab: str, locator: str = 'xpath') -> None:
         """Switch to Tab Channel"""
         switch_to_channels = self.drive.find_element(
-            By.XPATH, tab,
+            self.strategies.get(locator), tab,
         )
         switch_to_channels.click()
 
-    def scroll_down(self, element: str) -> None:
+    # TODO: tag for refactor
+    def scroll_down(self, element: str, locator: str = 'xpath') -> None:
         videos = self.drive.find_elements(
-            By.XPATH, element,
+            self.strategies.get(locator), element,
         )
+        print(videos)
         self.drive.execute_script('arguments[0].scrollIntoView();', videos[-1])
 
-    def search(self, channel: str) -> None:
+    # TODO: tag for refactor
+    def search(self, element, channel: str, locator: str = 'xpath') -> None:
         """Search for specific channel"""
         element = self.drive.find_elements(
-            By.XPATH, page_object.anchor_video_list,
+            self.strategies.get(locator), element,
         )
         try:
             WebDriverWait(self.drive, 30).until(
@@ -89,6 +122,7 @@ class Twitch:
             print('Found it ')
             return True
 
+    # TODO: tag for refactor
     def grap_random_channel(
         self,
         element: str = page_object.anchor_video_list,
@@ -99,6 +133,7 @@ class Twitch:
         )
         self.drive.execute_script('arguments[0].click();', videos[1])
 
+    # TODO: tag for refactor
     def scroll_down_search(
         self, element: Optional[str], times: int,
         channel: Optional[str] = 'Miltrivd',
@@ -106,7 +141,7 @@ class Twitch:
         """Scroll Down and search for a channel"""
         flag = True
         for _ in range(times):
-            if self.search(channel=channel):
+            if self.search(element=element, channel=channel):
                 user_name = utils.clean_user_name(channel).lower()
                 self.click_on_video(video=f"//a[@href='/{user_name}']")
                 flag = False
@@ -136,9 +171,9 @@ class Twitch:
         ):
             x.click()
 
-    def take_snapshot(self, element: str = page_object.full_page) -> None:
+    def take_snapshot(self, element: str, locator: str = 'xpath') -> None:
         """Take a snapshot"""
-        body = self.drive.find_element(By.XPATH, element)
+        body = self.drive.find_element(self.strategies.get(locator), element)
         current_time = utils.get_current_date()
         body.screenshot(filename=f'{current_time}.png')
 
